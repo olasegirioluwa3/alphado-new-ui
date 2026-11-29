@@ -11,9 +11,13 @@ export function CallsAndChatTab() {
     null
   );
 
-  const handleCallBack = (contactName: string) => {
+  const handleCallBack = (contactName: string, phoneNumber: string) => {
+    const telNumber = phoneNumber.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+    const digitCount = telNumber.replace(/\D/g, "").length;
+    if (digitCount < 7 || digitCount > 15) return;
     setPendingCallContact(contactName);
     setSection("chat");
+    window.location.href = `tel:${telNumber}`;
   };
 
   return (
@@ -51,7 +55,7 @@ export function CallsAndChatTab() {
           </button>
         </div>
 
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:inline-block">
           {section === "chat"
             ? "Customer DMs merged with direct AI & voice calls"
             : "Answered, missed, outgoing calls & AI recaps"}

@@ -3,9 +3,8 @@
 import React, { useEffect, useState } from "react";
 import {
   Bot,
+  Delete,
   Instagram,
-  Mic,
-  MicOff,
   MessageSquare,
   PhoneCall,
   PhoneOff,
@@ -35,6 +34,108 @@ interface Thread {
   messages: ChatMessage[];
 }
 
+function OutboundDialer() {
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [dialing, setDialing] = useState(false);
+  const digitsOnly = phoneNumber.replace(/\D/g, "");
+  const canDial = digitsOnly.length >= 7 && digitsOnly.length <= 15;
+  const telNumber = phoneNumber.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+
+  const startCall = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!canDial || dialing) return;
+    setDialing(true);
+    window.location.href = `tel:${telNumber}`;
+  };
+
+  const addDigit = (value: string) => {
+    if (!dialing) setPhoneNumber((current) => `${current}${value}`.slice(0, 20));
+  };
+
+  return (
+    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 bg-gradient-to-r from-sky-50 via-indigo-50/60 to-white px-4 py-3.5 dark:border-slate-800 dark:from-sky-950/35 dark:via-indigo-950/20 dark:to-slate-900 sm:px-5 sm:py-5">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-sky-500/12 text-sky-700 dark:text-sky-300 sm:h-11 sm:w-11">
+            <PhoneCall className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="font-display text-base font-extrabold text-slate-950 dark:text-white sm:text-lg">Call a phone number</h2>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 sm:text-sm">Enter a number or use the keypad to start an outbound call.</p>
+          </div>
+        </div>
+      </div>
+
+      <form onSubmit={startCall} className="mx-auto max-w-sm p-4 sm:p-6">
+        <label htmlFor="outbound-phone" className="mb-2 block text-xs font-bold text-slate-600 dark:text-slate-300">Phone number</label>
+        <div className="relative">
+          <input
+            id="outbound-phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={phoneNumber}
+            onChange={(event) => setPhoneNumber(event.target.value.slice(0, 20))}
+            placeholder="+1 (555) 000-0000"
+            disabled={dialing}
+            className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 pr-12 text-center text-xl font-bold tracking-wide text-slate-950 placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-sky-400 dark:focus:bg-slate-800"
+          />
+          {phoneNumber && !dialing && (
+            <button
+              type="button"
+              onClick={() => setPhoneNumber((current) => current.slice(0, -1))}
+              aria-label="Delete last digit"
+              className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            >
+              <Delete className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="mx-auto mt-3 grid max-w-[288px] grid-cols-3 gap-1.5 sm:mt-5 sm:gap-2" aria-label="Dial pad">
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((digit) => (
+            <button
+              key={digit}
+              type="button"
+              onClick={() => addDigit(digit)}
+              disabled={dialing}
+              aria-label={`Add ${digit} to number`}
+              className="flex h-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-lg font-bold text-slate-800 transition hover:border-sky-300 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-sky-500/50 dark:hover:bg-slate-700"
+            >
+              {digit}
+            </button>
+          ))}
+        </div>
+
+        {dialing ? (
+          <div className="mt-5 space-y-3 text-center" aria-live="polite">
+            <p className="text-sm font-bold text-sky-700 dark:text-sky-300">Opening your device dialer…</p>
+            <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">Your phone app manages the live call and hang-up. Use it to end the call, then close this panel here.</p>
+            <button
+              type="button"
+              onClick={() => setDialing(false)}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-rose-600 px-5 text-sm font-bold text-white transition hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            >
+              <PhoneOff className="h-4 w-4" aria-hidden="true" />
+              Close call panel
+            </button>
+          </div>
+        ) : (
+          <button
+            type="submit"
+            disabled={!canDial}
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:focus-visible:ring-offset-slate-900 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
+          >
+            <PhoneCall className="h-4 w-4" aria-hidden="true" />
+            Call number
+          </button>
+        )}
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">Calls are placed through your device&apos;s phone app.</p>
+      </form>
+    </section>
+  );
+}
+
 export function ChatCallTab({
   initialCallContact,
 }: {
@@ -47,9 +148,6 @@ export function ChatCallTab({
 
   // Merged Live Call state right inside the Chat interface
   const [inCall, setInCall] = useState(false);
-  const [callSeconds, setCallSeconds] = useState(0);
-  const [muted, setMuted] = useState(false);
-  const [aiSpeaking, setAiSpeaking] = useState(true);
 
   useEffect(() => {
     if (initialCallContact) {
@@ -59,18 +157,9 @@ export function ChatCallTab({
       if (!found) return;
       setActiveId(found.id);
       setInCall(true);
-      setCallSeconds(0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialCallContact]);
-
-  useEffect(() => {
-    if (!inCall) return;
-    const timer = window.setInterval(() => {
-      setCallSeconds((s) => s + 1);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [inCall]);
 
   const activeThread =
     threads.find((t) => t.id === activeId) || threads[0];
@@ -81,46 +170,16 @@ export function ChatCallTab({
       t.handle.toLowerCase().includes(query.toLowerCase())
   );
 
-  const formatTimer = (secs: number) => {
-    const m = Math.floor(secs / 60)
-      .toString()
-      .padStart(2, "0");
-    const s = (secs % 60).toString().padStart(2, "0");
-    return `${m}:${s}`;
-  };
-
   const handleStartCall = () => {
-    setCallSeconds(0);
-    setMuted(false);
-    setAiSpeaking(true);
+    if (!activeThread) return;
+    const telNumber = activeThread.phone.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+    if (telNumber.replace(/\D/g, "").length < 7) return;
     setInCall(true);
+    window.location.href = `tel:${telNumber}`;
   };
 
   const handleEndCall = () => {
-    if (!activeThread) return;
-    const dur = formatTimer(Math.max(callSeconds, 12));
     setInCall(false);
-    setThreads((prev) =>
-      prev.map((t) =>
-        t.id === activeThread.id
-          ? {
-              ...t,
-              messages: [
-                ...t.messages,
-                {
-                  id: `call-${Date.now()}`,
-                  sender: "call_summary",
-                  text: `Live Call ended (${
-                    aiSpeaking ? "Alphado AI Voice" : "Direct Voice"
-                  }) • Summary automatically logged for ${t.name}.`,
-                  duration: dur,
-                  time: "Just now",
-                },
-              ],
-            }
-          : t
-      )
-    );
   };
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -153,15 +212,20 @@ export function ChatCallTab({
 
   if (!activeThread) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Chat &amp; Call</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Your customer conversations will appear here when an account is connected.</p>
+          <h1 className="sr-only font-display text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:not-sr-only sm:text-3xl">Chat &amp; Call</h1>
+          <p className="mt-1 hidden text-sm text-slate-600 dark:text-slate-400 sm:block">Place an outbound call now, or connect an account to bring customer conversations into your inbox.</p>
         </div>
-        <div className="flex min-h-72 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-900">
-          <MessageSquare className="h-8 w-8 text-slate-400" aria-hidden="true" />
-          <h2 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">No conversations yet</h2>
-          <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">Connect a messaging or calling account to see conversations here.</p>
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)]">
+          <OutboundDialer />
+          <aside className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+              <MessageSquare className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h2 className="mt-4 font-display text-base font-extrabold text-slate-950 dark:text-white">Conversation inbox</h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Connect your messaging or calling account to see customer conversations, call history, and follow-ups here.</p>
+          </aside>
         </div>
       </div>
     );
@@ -265,7 +329,13 @@ export function ChatCallTab({
                   <Instagram className="h-3 w-3 text-pink-500" />
                   <span>{activeThread.handle}</span>
                   <span>•</span>
-                  <span>{activeThread.phone}</span>
+                  <a
+                    href={`tel:${activeThread.phone.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "")}`}
+                    aria-label={`Call ${activeThread.name} at ${activeThread.phone}`}
+                    className="inline-flex items-center gap-1 rounded-md text-sky-700 underline decoration-sky-500/40 underline-offset-2 hover:text-sky-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300 dark:hover:text-sky-200"
+                  >
+                    {activeThread.phone}
+                  </a>
                 </div>
               </div>
             </div>
@@ -303,43 +373,18 @@ export function ChatCallTab({
                   </div>
                   <div>
                     <p className="text-xs font-extrabold text-slate-950 dark:text-white">
-                      {aiSpeaking
-                        ? `Alphado AI speaking with ${activeThread.name}`
-                        : `Live voice call with ${activeThread.name}`}
+                      Calling {activeThread.name}
                     </p>
                     <p className="text-[11px] font-semibold text-sky-700 dark:text-sky-300">
-                      Connected • {formatTimer(callSeconds)} • Auto-summarizing
+                      Device dialer opened
+                    </p>
+                    <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                      Your phone app manages the live call and hang-up.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAiSpeaking((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                      aiSpeaking
-                        ? "bg-sky-600 text-white"
-                        : "border border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    }`}
-                  >
-                    <Bot className="h-3.5 w-3.5" />
-                    <span>{aiSpeaking ? "AI Voice On" : "Take Over"}</span>
-                  </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setMuted((m) => !m)}
-                    aria-label={muted ? "Unmute microphone" : "Mute microphone"}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
-                  >
-                    {muted ? (
-                      <MicOff className="h-3.5 w-3.5 text-rose-500" />
-                    ) : (
-                      <Mic className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
               </div>
             </div>
           )}

@@ -26,7 +26,7 @@ interface CallLogItem {
 export function CallLogsTab({
   onCallBack,
 }: {
-  onCallBack: (contactName: string) => void;
+  onCallBack: (contactName: string, phoneNumber: string) => void;
 }) {
   const [filter, setFilter] = useState<"All" | CallStatus>("All");
   const [search, setSearch] = useState("");
@@ -136,7 +136,15 @@ export function CallLogsTab({
                         {log.contact}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {log.phone} • {log.language}
+                        <a
+                          href={`tel:${log.phone.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "")}`}
+                          onClick={(event) => event.stopPropagation()}
+                          aria-label={`Call ${log.contact} at ${log.phone}`}
+                          className="rounded-sm underline decoration-slate-400/60 underline-offset-2 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:text-sky-300"
+                        >
+                          {log.phone}
+                        </a>
+                        {" • "}{log.language}
                       </p>
                     </div>
                   </div>
@@ -189,7 +197,14 @@ export function CallLogsTab({
                 {selectedLog.contact}
               </h3>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {selectedLog.phone} • {selectedLog.language} • {selectedLog.time}
+                <a
+                  href={`tel:${selectedLog.phone.trim().replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "")}`}
+                  aria-label={`Call ${selectedLog.contact} at ${selectedLog.phone}`}
+                  className="rounded-sm underline decoration-slate-400/60 underline-offset-2 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:text-sky-300"
+                >
+                  {selectedLog.phone}
+                </a>
+                {" • "}{selectedLog.language} • {selectedLog.time}
               </p>
 
               <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-200">
@@ -198,7 +213,7 @@ export function CallLogsTab({
 
               <button
                 type="button"
-                onClick={() => onCallBack(selectedLog.contact)}
+                onClick={() => onCallBack(selectedLog.contact, selectedLog.phone)}
                 className="btn-brand mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold cursor-pointer"
               >
                 <PhoneCall className="h-4 w-4" />
