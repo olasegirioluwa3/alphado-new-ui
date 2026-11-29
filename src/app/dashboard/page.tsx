@@ -3,11 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Home,
   Menu,
   Moon,
-  PackagePlus,
-  PenTool,
   PhoneCall,
   Settings,
   Sparkles,
@@ -41,10 +38,7 @@ const navItems: {
   mobileLabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "home", label: "Home", mobileLabel: "Home", icon: Home },
-  { id: "products", label: "Products", mobileLabel: "Products", icon: PackagePlus },
   { id: "alphado", label: "Alphado", mobileLabel: "Alphado", icon: Sparkles },
-  { id: "content", label: "Content Studio", mobileLabel: "Content", icon: PenTool },
   { id: "calls", label: "Calls", mobileLabel: "Calls", icon: PhoneCall },
   { id: "settings", label: "Settings", mobileLabel: "Settings", icon: Settings },
 ];
@@ -63,7 +57,7 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState<AlphadoUserProfile>(
     DEFAULT_USER_PROFILE
   );
-  const [activeTab, setActiveTab] = useState<DashboardTab>("home");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("alphado");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [tourStep, setTourStep] = useState<number | null>(null);
 
@@ -166,8 +160,9 @@ export default function DashboardPage() {
         {/* Navigation Links */}
         <nav
           aria-label="Dashboard navigation"
-          className="flex-1 space-y-1.5 overflow-y-auto px-3 py-4"
+          className="flex flex-1 items-center overflow-y-auto px-4 py-6"
         >
+          <div className="flex w-full flex-col gap-2 rounded-[24px] border border-slate-200/80 bg-slate-50/80 p-2.5 dark:border-slate-800 dark:bg-slate-900/60">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -199,6 +194,7 @@ export default function DashboardPage() {
               </button>
             );
           })}
+          </div>
         </nav>
 
         {/* Bottom User Profile Pill */}
@@ -382,7 +378,7 @@ export default function DashboardPage() {
             <SettingsTab
               profile={profile}
               onUpdateProfile={handleUpdateProfile}
-              onClose={() => handleSelectTab("home")}
+              onClose={() => handleSelectTab("alphado")}
             />
           )}
         </main>
@@ -390,8 +386,9 @@ export default function DashboardPage() {
 
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-slate-200 bg-white/95 px-1 pt-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_28px_-18px_rgba(15,23,42,0.35)] backdrop-blur-lg md:hidden dark:border-slate-800 dark:bg-slate-950/95"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
       >
+        <div className="grid w-full max-w-sm grid-cols-3 gap-1 rounded-[24px] border border-slate-200/90 bg-white/95 p-2 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.28)] backdrop-blur-lg dark:border-slate-800 dark:bg-slate-950/95">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -402,7 +399,7 @@ export default function DashboardPage() {
               onClick={() => handleSelectTab(item.id)}
               aria-label={item.label}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 ${
+              className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 ${
                 isActive
                   ? "text-sky-700 dark:text-sky-300"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -414,7 +411,8 @@ export default function DashboardPage() {
               </span>
             </button>
           );
-        })}
+          })}
+        </div>
       </nav>
 
       {tourStep !== null && (
