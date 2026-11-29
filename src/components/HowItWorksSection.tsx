@@ -18,44 +18,44 @@ const steps = [
     short: "Upload sheet",
     title: "Upload your receiver numbers",
     description:
-      "Drop any CSV, Excel, or document with your contact numbers — 20 VIPs or 20,000 campaign leads, zero cap.",
+      "Add contact information in a supported file format and review it before setting up a workflow.",
     icon: FileSpreadsheet,
-    cardTitle: "contacts_sheet.xlsx",
-    cardBadge: "No Cap • Ready to dial",
-    highlights: ["CSV, Excel, PDF & Sheets", "Auto-cleans duplicates", "Global phone codes"],
+    cardTitle: "Contact information",
+    cardBadge: "Prepare your details",
+    highlights: ["Add a supported contact file", "Review the information", "Set up your workflow"],
   },
   {
     number: "02",
     short: "Write prompt",
     title: "Give Alphado a short prompt",
     description:
-      "Type what you want said — birthday wish, promo campaign, gist, or DM follow-up — and connect Instagram in one tap.",
+      "Describe the goal of your workflow and provide the brand context you want it to follow.",
     icon: PenLine,
-    cardTitle: "Prompt & Brand Tone",
-    cardBadge: "Takes 15 seconds",
-    highlights: ["Natural human voice", "95+ languages supported", "1-click Instagram link"],
+    cardTitle: "Instructions & brand context",
+    cardBadge: "Set your preferences",
+    highlights: ["Add workflow instructions", "Provide brand guidance", "Review available account options"],
   },
   {
     number: "03",
     short: "Launch autopilot",
-    title: "Calls one-by-one & runs IG 24/7",
+    title: "Review before you start",
     description:
-      "Alphado dials every receiver professionally as you, answers live questions, posts daily on Instagram, and replies to DMs.",
+      "Check your workflow settings and available account connections before taking action.",
     icon: PhoneForwarded,
-    cardTitle: "Voice + IG Autopilot",
-    cardBadge: "Calling & Posting Live",
-    highlights: ["One-by-one smart dialing", "Instant DM callbacks", "24/7 Instagram posts"],
+    cardTitle: "Workflow review",
+    cardBadge: "Check your setup",
+    highlights: ["Review campaign details", "Check account connection", "Start when you are ready"],
   },
   {
     number: "04",
     short: "Read summaries",
-    title: "Review crisp call summaries anytime",
+    title: "Review available activity",
     description:
-      "Every finished call becomes a short bullet summary with customer mood, orders, and follow-ups ready to read later.",
+      "When an account provides activity data, review the records and follow-up information in your workspace.",
     icon: ClipboardCheck,
-    cardTitle: "AI Call Summaries",
-    cardBadge: "Instant digest",
-    highlights: ["3-bullet call recaps", "Hot leads flagged first", "Export or share in 1 click"],
+    cardTitle: "Workspace activity",
+    cardBadge: "Your connected data",
+    highlights: ["View available records", "Review follow-up information", "Use your workspace tools"],
   },
 ];
 
@@ -93,15 +93,13 @@ export function HowItWorksSection() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
             <InfinityIcon className="h-3.5 w-3.5 text-sky-500" />
-            <span>Register &amp; Launch in Minutes</span>
+            <span>Guided workspace setup</span>
           </div>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">
-            How it works?{" "}
-            <span className="text-brand-gradient">It&apos;s as easy as 1, 2, 3…</span>
+            How it works: <span className="text-brand-gradient">a guided workflow.</span>
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            No call center to hire, no tools to learn. Set up once and let Alphado
-            run on autopilot.
+            Add your business context, review available account connections, and use the workspace tools that fit your needs.
           </p>
         </motion.div>
 

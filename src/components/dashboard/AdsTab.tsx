@@ -8,7 +8,6 @@ import {
   PhoneCall,
   Play,
   Plus,
-  TrendingUp,
   X,
 } from "lucide-react";
 
@@ -23,56 +22,13 @@ interface AdCampaign {
   roas: string;
 }
 
-const initialAds: AdCampaign[] = [
-  {
-    id: "ad-1",
-    name: "Signature Glow Kit — Reels Growth",
-    channel: "Instagram Reels",
-    status: "Running",
-    budget: "$45 / day",
-    impressions: "42,810",
-    clicks: "1,640",
-    roas: "4.2x",
-  },
-  {
-    id: "ad-2",
-    name: "Hot DM Leads — Instant Callback Ad",
-    channel: "Instagram DM + Voice",
-    status: "Running",
-    budget: "$30 / day",
-    impressions: "19,400",
-    clicks: "912",
-    roas: "5.1x",
-  },
-  {
-    id: "ad-3",
-    name: "VIP Birthday Exclusive Wave",
-    channel: "AI Call Wave",
-    status: "Running",
-    budget: "$20 / day",
-    impressions: "8,920",
-    clicks: "540",
-    roas: "3.8x",
-  },
-  {
-    id: "ad-4",
-    name: "Weekend Flash Promo Retargeting",
-    channel: "Instagram Reels",
-    status: "Paused",
-    budget: "$25 / day",
-    impressions: "14,200",
-    clicks: "428",
-    roas: "2.9x",
-  },
-];
-
 export function AdsTab() {
-  const [ads, setAds] = useState<AdCampaign[]>(initialAds);
+  const [ads, setAds] = useState<AdCampaign[]>([]);
   const [showNew, setShowNew] = useState(false);
   const [newName, setNewName] = useState("");
   const [newChannel, setNewChannel] =
     useState<AdCampaign["channel"]>("Instagram Reels");
-  const [newBudget, setNewBudget] = useState("$35 / day");
+  const [newBudget, setNewBudget] = useState("");
 
   const runningCount = ads.filter((a) => a.status === "Running").length;
 
@@ -95,7 +51,7 @@ export function AdsTab() {
         name: newName.trim(),
         channel: newChannel,
         status: "Running",
-        budget: newBudget.trim() || "$30 / day",
+        budget: newBudget.trim(),
         impressions: "Just launched",
         clicks: "0",
         roas: "Learning",
@@ -157,8 +113,8 @@ export function AdsTab() {
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             Total Impressions
           </p>
-          <p className="mt-2 font-display text-2xl font-extrabold text-slate-950 dark:text-white">
-            85,330
+          <p className="mt-2 font-display text-2xl font-extrabold text-slate-400 dark:text-slate-500">
+            —
           </p>
         </div>
 
@@ -167,8 +123,7 @@ export function AdsTab() {
             Average ROAS
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
-            <TrendingUp className="h-5 w-5" />
-            <span>4.1x</span>
+            <span className="text-slate-400 dark:text-slate-500">—</span>
           </p>
         </div>
       </div>
@@ -189,7 +144,7 @@ export function AdsTab() {
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g. Holiday Flash Reel"
+                placeholder="Enter campaign name"
                 className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-950 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400 dark:focus:bg-slate-800 dark:focus:border-sky-400"
               />
             </div>
@@ -221,6 +176,7 @@ export function AdsTab() {
                 type="text"
                 value={newBudget}
                 onChange={(e) => setNewBudget(e.target.value)}
+                placeholder="Enter a daily budget"
                 className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-950 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400 dark:focus:bg-slate-800 dark:focus:border-sky-400"
               />
             </div>
@@ -239,6 +195,13 @@ export function AdsTab() {
 
       {/* List of All Running Ads */}
       <div className="rounded-3xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
+        {ads.length === 0 ? (
+          <div className="flex min-h-48 flex-col items-center justify-center px-6 py-10 text-center">
+            <Megaphone className="h-8 w-8 text-slate-400" aria-hidden="true" />
+            <h2 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">No campaigns yet</h2>
+            <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">Campaigns and performance metrics will appear here when available.</p>
+          </div>
+        ) : (
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {ads.map((ad) => (
             <div
@@ -333,6 +296,7 @@ export function AdsTab() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

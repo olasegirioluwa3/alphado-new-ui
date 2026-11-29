@@ -48,22 +48,6 @@ const TONES = [
   "Nigerian Pidgin Friendly",
 ];
 
-function buildGeneratedDraft(
-  prompt: string,
-  contentType: string,
-  platform: string,
-  tone: string
-): string {
-  const topic = prompt.trim();
-  if (contentType === "Voice Call Pitch" || platform === "Phone Voice Script") {
-    return `"Hi there! Calling quickly with an update on ${topic}. We reserved early access for our favorite customers today—would you like me to text or DM the quick link right now?"`;
-  }
-  if (contentType === "Reel Script") {
-    return `[Hook - 0:03] Stop scrolling if you've been waiting for ${topic}.\n[Body - 0:15] Here's why customers love it — effortless quality, instant delivery, and zero friction.\n[CTA - 0:25] Drop "INFO" in the comments or tap our link to grab yours today!`;
-  }
-  return `Introducing ${topic} — crafted in a ${tone.toLowerCase()} voice for ${platform}.\n\nDesigned to save you time and deliver standout results from day one. Tap the link in bio or send us a quick DM to get started right away. ✨`;
-}
-
 export function ContentStudioTab() {
   const [composerOpen, setComposerOpen] = useState(true);
   const [prompt, setPrompt] = useState("");
@@ -89,7 +73,7 @@ export function ContentStudioTab() {
       platform,
       tone,
       prompt: cleaned,
-      body: buildGeneratedDraft(cleaned, contentType, platform, tone),
+      body: cleaned,
       createdAt: "Just now",
     };
 
@@ -142,7 +126,7 @@ export function ContentStudioTab() {
             htmlFor="content-prompt"
             className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
           >
-            What would you like to create content about?
+            Draft content or instructions
           </label>
           <textarea
             id="content-prompt"
@@ -150,7 +134,7 @@ export function ContentStudioTab() {
             rows={3}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="e.g., A post about our new product launch highlighting its key features..."
+            placeholder="Write the content or instructions you want to save as a draft..."
             className="mt-2.5 w-full rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400 dark:focus:bg-slate-800 dark:focus:border-sky-400"
           />
 
@@ -240,7 +224,7 @@ export function ContentStudioTab() {
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Generate with AI</span>
+              <span>Save Draft</span>
             </button>
           </div>
         </form>

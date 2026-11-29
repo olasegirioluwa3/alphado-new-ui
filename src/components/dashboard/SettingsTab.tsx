@@ -22,7 +22,6 @@ import {
   MessageSquare,
   Moon,
   Plus,
-  RefreshCw,
   Search,
   Settings,
   Shield,
@@ -79,51 +78,6 @@ interface SavedCard {
   isDefault: boolean;
 }
 
-const subscriptionPlans = [
-  {
-    id: "starter",
-    name: "Starter",
-    subtitle: "Starter",
-    price: "₦5,000",
-    credits: "5,000 credits per month",
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    subtitle: "Growth plan",
-    price: "₦15,000",
-    credits: "20,000 credits per month",
-  },
-  {
-    id: "agency",
-    name: "Agency",
-    subtitle: "Agency",
-    price: "₦35,000",
-    credits: "50,000 credits per month",
-  },
-  {
-    id: "autopilot-basic",
-    name: "Autopilot Basic",
-    subtitle: "Autopilot basic",
-    price: "₦10,000",
-    credits: "12,000 credits per month",
-  },
-  {
-    id: "autopilot-growth",
-    name: "Autopilot Growth",
-    subtitle: "Autopilot Growth",
-    price: "₦25,000",
-    credits: "35,000 credits per month",
-  },
-  {
-    id: "autopilot-agency",
-    name: "Autopilot Agency",
-    subtitle: "Autopilot Agency",
-    price: "₦60,000",
-    credits: "80,000 credits per month",
-  },
-];
-
 function detectCardBrand(num: string): "Visa" | "Mastercard" | "Verve" {
   const digits = num.replace(/\D/g, "");
   if (digits.startsWith("506") || digits.startsWith("650")) return "Verve";
@@ -156,20 +110,8 @@ export function SettingsTab({
   const [feedbackText, setFeedbackText] = useState("");
 
   // Usage & Platform Credits state
-  const [selectedPlan, setSelectedPlan] = useState<string>("growth");
-  const [refreshingCredits, setRefreshingCredits] = useState(false);
-
   // Wallet (Add Card & Saved Cards) state
-  const [savedCards, setSavedCards] = useState<SavedCard[]>([
-    {
-      id: "card-1",
-      brand: "Mastercard",
-      holder: `${profile.firstName} ${profile.lastName}`,
-      last4: "4829",
-      expiry: "09/28",
-      isDefault: true,
-    },
-  ]);
+  const [savedCards, setSavedCards] = useState<SavedCard[]>([]);
   const [cardHolder, setCardHolder] = useState(
     `${profile.firstName} ${profile.lastName}`
   );
@@ -184,32 +126,24 @@ export function SettingsTab({
   const [editLast, setEditLast] = useState(profile.lastName);
   const [editEmail, setEditEmail] = useState(profile.email);
   const [editPhone, setEditPhone] = useState(
-    profile.phone || "+234 803 000 1240"
+    profile.phone || ""
   );
   const [editRoleTitle, setEditRoleTitle] = useState(
-    profile.roleTitle || "Founder & Owner"
+    profile.roleTitle || ""
   );
   const [editAvatar, setEditAvatar] = useState(profile.avatarUrl || "");
   const [profileSavedToast, setProfileSavedToast] = useState(false);
 
   const [showAddWorkspace, setShowAddWorkspace] = useState(false);
   const [newWsName, setNewWsName] = useState("");
-  const [newWsIndustry, setNewWsIndustry] = useState("E-commerce & Retail");
+  const [newWsIndustry, setNewWsIndustry] = useState("");
 
   // Teams & Members state
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"Member" | "Admin" | "Viewer">(
     "Member"
   );
-  const [members, setMembers] = useState<TeamMember[]>([
-    {
-      id: "owner-1",
-      name: `${profile.firstName} ${profile.lastName}`,
-      email: profile.email,
-      role: "OWNER",
-      isYou: true,
-    },
-  ]);
+  const [members, setMembers] = useState<TeamMember[]>([]);
 
   const accountItems = [
     { id: "profile" as const, label: "Profile", icon: User },
@@ -233,11 +167,6 @@ export function SettingsTab({
   const handleSignOut = () => {
     clearUserProfile();
     router.push("/");
-  };
-
-  const handleRefreshCredits = () => {
-    setRefreshingCredits(true);
-    setTimeout(() => setRefreshingCredits(false), 650);
   };
 
   const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -272,16 +201,7 @@ export function SettingsTab({
     setTimeout(() => setProfileSavedToast(false), 2600);
   };
 
-  const workspaces: WorkspaceItem[] =
-    profile.workspaces && profile.workspaces.length > 0
-      ? profile.workspaces
-      : [
-          {
-            id: "ws-default",
-            name: profile.businessName,
-            industry: "Primary Workspace",
-          },
-        ];
+  const workspaces: WorkspaceItem[] = profile.workspaces ?? [];
 
   const handleAddWorkspace = (e: React.FormEvent) => {
     e.preventDefault();
@@ -366,7 +286,7 @@ export function SettingsTab({
     activeSub === "teams" ||
     activeSub === "profile";
 
-  const previewBrand = detectCardBrand(cardNumber || "4242");
+  const previewBrand = cardNumber.trim() ? detectCardBrand(cardNumber) : "CARD TYPE";
   const previewDigits =
     cardNumber.trim() || "•••• •••• •••• ••••";
 
@@ -716,7 +636,7 @@ export function SettingsTab({
                     onChange={(e) =>
                       setCardNumber(formatCardNumber(e.target.value))
                     }
-                    placeholder="5399 4820 1940 8821"
+                    placeholder="Enter card number"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 font-mono text-sm text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400 dark:focus:bg-slate-800 dark:focus:border-sky-400"
                   />
                 </div>
@@ -935,7 +855,7 @@ export function SettingsTab({
                     type="text"
                     value={editRoleTitle}
                     onChange={(e) => setEditRoleTitle(e.target.value)}
-                    placeholder="e.g. Founder & CEO"
+                    placeholder="Role or title"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-950 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800 dark:focus:border-sky-400"
                   />
                 </div>
@@ -1000,7 +920,7 @@ export function SettingsTab({
                         type="text"
                         value={newWsIndustry}
                         onChange={(e) => setNewWsIndustry(e.target.value)}
-                        placeholder="Industry (e.g. Fashion, Real Estate)"
+                        placeholder="Industry"
                         className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                       <div className="flex justify-end gap-2">
@@ -1022,6 +942,9 @@ export function SettingsTab({
                   )}
 
                   <div className="mt-4 space-y-2.5">
+                    {workspaces.length === 0 && (
+                      <p className="rounded-2xl border border-dashed border-slate-300 px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">No workspaces yet. Add one to get started.</p>
+                    )}
                     {workspaces.map((ws) => {
                       const isCurrent = ws.name === profile.businessName;
                       return (
@@ -1086,78 +1009,13 @@ export function SettingsTab({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={handleRefreshCredits}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
-              >
-                <RefreshCw
-                  className={`h-3.5 w-3.5 ${
-                    refreshingCredits ? "animate-spin text-sky-500" : ""
-                  }`}
-                />
-                <span>Refresh</span>
-              </button>
+
             </div>
 
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="font-display text-base font-extrabold text-slate-950 dark:text-white">
-                Subscription plans
-              </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Choose a workspace plan for a recurring monthly or yearly
-                Platform Credit allowance.
-              </p>
-
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {subscriptionPlans.map((plan) => {
-                  const isSelected = selectedPlan === plan.id;
-                  return (
-                    <button
-                      key={plan.id}
-                      type="button"
-                      onClick={() => setSelectedPlan(plan.id)}
-                      className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-sky-500 bg-sky-50/40 ring-2 ring-sky-500/20 dark:border-sky-400 dark:bg-sky-950/30"
-                          : "border-slate-200 bg-white hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-slate-700"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
-                            {plan.name}
-                          </p>
-                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                            {plan.subtitle}
-                          </p>
-                        </div>
-                        <span className="rounded-full bg-sky-500/12 px-2.5 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
-                          Popular
-                        </span>
-                      </div>
-
-                      <div className="mt-5">
-                        <p className="font-display text-xl font-extrabold text-slate-950 dark:text-white">
-                          {plan.price}
-                          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            {" "}
-                            /month
-                          </span>
-                        </p>
-                        <p className="mt-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
-                          {plan.credits}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="mt-5 text-xs text-slate-500 dark:text-slate-400">
-                Plan checkout and subscription management are being connected to
-                Paystack. Manage cards anytime in Wallet.
-              </p>
+            <div className="flex min-h-36 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
+              <CreditCard className="h-7 w-7 text-slate-400" aria-hidden="true" />
+              <h3 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">Billing data unavailable</h3>
+              <p className="mt-1 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-400">Plan details and prices will appear here when billing is connected.</p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1167,7 +1025,7 @@ export function SettingsTab({
                   <span>Available Balance</span>
                 </div>
                 <p className="mt-3 font-display text-3xl font-extrabold text-slate-950 dark:text-white">
-                  0
+                  —
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Credits available to spend right now
@@ -1180,7 +1038,7 @@ export function SettingsTab({
                   <span>Monthly balance</span>
                 </div>
                 <p className="mt-3 font-display text-3xl font-extrabold text-slate-950 dark:text-white">
-                  0
+                  —
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Remaining from your plan allowance
@@ -1193,7 +1051,7 @@ export function SettingsTab({
                   <span>Purchased balance</span>
                 </div>
                 <p className="mt-3 font-display text-3xl font-extrabold text-slate-950 dark:text-white">
-                  0
+                  —
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Remaining from credit top-ups
@@ -1206,7 +1064,7 @@ export function SettingsTab({
                   <span>Reserved</span>
                 </div>
                 <p className="mt-3 font-display text-3xl font-extrabold text-slate-950 dark:text-white">
-                  0
+                  —
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Held by operations in progress
@@ -1240,12 +1098,7 @@ export function SettingsTab({
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                <span>Your role:</span>
-                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-extrabold tracking-wide text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                  OWNER
-                </span>
-              </div>
+
             </div>
 
             <form
@@ -1302,6 +1155,9 @@ export function SettingsTab({
               </div>
 
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                {members.length === 0 && (
+                  <p className="px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400">No team members yet.</p>
+                )}
                 {members.map((member) => (
                   <div
                     key={member.id}
@@ -1358,21 +1214,8 @@ export function SettingsTab({
                 <h2 className="font-display text-lg font-extrabold text-slate-950 dark:text-white">
                   Scheduled Tasks
                 </h2>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-800/60">
-                  <p className="font-bold text-slate-900 dark:text-white">
-                    Daily Birthday Voice Wave
-                  </p>
-                  <p className="text-slate-500 dark:text-slate-400">
-                    Runs every morning at 9:00 AM
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-800/60">
-                  <p className="font-bold text-slate-900 dark:text-white">
-                    Instagram 24/7 Reels &amp; DM Autopilot
-                  </p>
-                  <p className="text-slate-500 dark:text-slate-400">
-                    Active continuously
-                  </p>
+                <div className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                  No scheduled tasks yet.
                 </div>
               </div>
             )}
@@ -1390,7 +1233,7 @@ export function SettingsTab({
                         Instagram Business
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {profile.igHandle}
+                        {profile.igHandle || "No Instagram account connected"}
                       </p>
                     </div>
                   </div>

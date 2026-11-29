@@ -10,20 +10,20 @@ interface FaqAndCtaSectionProps {
 
 const faqs = [
   {
-    q: "How does Alphado call everyone on my contact sheet with no cap?",
-    a: "Upload your document (CSV, Excel, or text list) containing all receiver numbers and type a short prompt. Alphado calls every contact one-by-one seamlessly — 20 VIPs or 10,000 campaign leads — and delivers a crisp summary after each call.",
+    q: "How do I prepare a calling campaign?",
+    a: "Add your contact information in a supported format, describe the purpose of the call, and review the details before starting. Available volume depends on your account and calling provider.",
   },
   {
-    q: "Does Alphado really speak professionally in any language?",
-    a: "Yes. Alphado speaks 95+ languages and local dialects naturally — including English, Nigerian Pidgin, Yoruba, French, Spanish, Arabic, German, and more — matching your brand's friendly, professional tone.",
+    q: "Which languages can I use?",
+    a: "Available languages depend on the selected voice and calling provider. Check the options shown during setup before launching a campaign.",
   },
   {
     q: "How do call summaries work?",
-    a: "Right after each call ends, Alphado generates a concise summary card showing customer mood, key takeaways, orders, and next steps so you can review dozens of calls in minutes.",
+    a: "When call-summary data is available, review the recorded conversation notes, key details, and follow-up items in your workspace."
   },
   {
-    q: "How does Alphado run my Instagram 24/7 and call DM leads?",
-    a: "Connect your Instagram once. Alphado posts daily around the clock, promotes your account to grow your audience, replies to customer DMs immediately, and places a live voice call whenever a DM lead wants to reach out.",
+    q: "How does Instagram fit into my workspace?",
+    a: "When an Instagram account is connected, manage related content and customer follow-up from your workspace. Available actions depend on the connection."
   },
   {
     q: "What kinds of calls can I prompt Alphado to make?",

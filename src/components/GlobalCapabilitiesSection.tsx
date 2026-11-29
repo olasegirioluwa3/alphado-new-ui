@@ -38,7 +38,6 @@ const spokenLanguages = [
   "🇰🇪 Swahili",
   "🇵🇹 Português",
   "🇯🇵 日本語",
-  "+ 83 more",
 ];
 
 const connections = [

@@ -14,7 +14,7 @@ const navLinks = [
   { label: "Features", href: "#pillars" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Results", href: "#results" },
-  { label: "Reviews", href: "#reviews" },
+  { label: "Workspace", href: "#workspace" },
   { label: "FAQ", href: "#faq" },
 ];
 

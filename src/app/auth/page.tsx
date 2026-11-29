@@ -219,19 +219,19 @@ export default function AuthAndOnboardingPage() {
     }, 850);
   };
 
-  const igHandle =
-    "@" +
-    (businessName.trim() || "yourbrand")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_|_$/g, "");
+  const normalizedBusinessHandle = businessName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+  const igHandle = normalizedBusinessHandle ? `@${normalizedBusinessHandle}` : "";
 
   const handleEnterDashboard = () => {
     saveUserProfile({
-      firstName: firstName.trim() || "Alex",
-      lastName: lastName.trim() || "Morgan",
-      email: email.trim() || "alex@alphado.ai",
-      businessName: businessName.trim() || "Aura Studio",
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      email: email.trim(),
+      businessName: businessName.trim(),
       igHandle,
       igConnected: igState === "connected",
     });
@@ -647,7 +647,7 @@ export default function AuthAndOnboardingPage() {
                       autoFocus
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="e.g. Tunde"
+                      placeholder="First name"
                       className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400"
                     />
                   </div>
@@ -665,7 +665,7 @@ export default function AuthAndOnboardingPage() {
                       required
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      placeholder="e.g. Adeyemi"
+                      placeholder="Last name"
                       className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400"
                     />
                   </div>
@@ -739,7 +739,7 @@ export default function AuthAndOnboardingPage() {
                     autoFocus
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder="e.g. Aura Studio"
+                    placeholder="Business name"
                     className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400"
                   />
 

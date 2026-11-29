@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   FileText,
   Globe,
-  Loader2,
   Plus,
   Sparkles,
   Trash2,
@@ -16,7 +15,7 @@ import {
 } from "lucide-react";
 import type { AlphadoUserProfile } from "./types";
 
-type BrandStep = "sources" | "ideology" | "analyzing" | "review";
+type BrandStep = "sources" | "ideology" | "review";
 
 interface AlphadoBrandTabProps {
   profile: AlphadoUserProfile;
@@ -30,14 +29,7 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
   const [approved, setApproved] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const progressPercent =
-    step === "sources"
-      ? 33
-      : step === "ideology"
-      ? 66
-      : step === "analyzing"
-      ? 85
-      : 100;
+  const progressPercent = step === "sources" ? 33 : step === "ideology" ? 66 : 100;
 
   const stepNumber =
     step === "sources" ? 1 : step === "ideology" ? 2 : 3;
@@ -62,10 +54,7 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
   };
 
   const handleUnderstandBrand = () => {
-    setStep("analyzing");
-    setTimeout(() => {
-      setStep("review");
-    }, 1100);
+    setStep("review");
   };
 
   const validLinks = links.map((l) => l.trim()).filter(Boolean);
@@ -170,9 +159,7 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
                         value={link}
                         onChange={(e) => handleLinkChange(idx, e.target.value)}
                         placeholder={
-                          idx === 0
-                            ? "https://yourbrand.com/about"
-                            : "https://instagram.com/yourbrand"
+                          "Add a website or social profile URL"
                         }
                         className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm text-slate-950 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400 dark:focus:bg-slate-800 dark:focus:border-sky-400"
                       />
@@ -331,28 +318,6 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
             </motion.div>
           )}
 
-          {/* ANALYZING TRANSITION */}
-          {step === "analyzing" && (
-            <motion.div
-              key="brand-analyzing"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex flex-col items-center justify-center py-12 text-center"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-sky-500/12 text-sky-600 dark:text-sky-400">
-                <Loader2 className="h-8 w-8 animate-spin" />
-              </div>
-              <h3 className="mt-4 font-display text-lg font-extrabold text-slate-950 dark:text-white">
-                Researching {profile.businessName}...
-              </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Synthesizing your links, documents, and voice direction into
-                brand memory.
-              </p>
-            </motion.div>
-          )}
-
           {/* STEP 3: REVIEW & APPROVE BRAND MEMORY */}
           {step === "review" && (
             <motion.div
@@ -368,8 +333,7 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
                   3. Confirm what Alphado understood
                 </h2>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Review this summary before Alphado uses it for customer phone
-                  calls, Instagram content, and DM replies.
+                  Review the business details and brand direction you entered.
                 </p>
               </div>
 
@@ -379,9 +343,10 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
                     Brand Identity
                   </p>
                   <p className="mt-1 text-sm text-slate-800 dark:text-slate-200">
-                    <strong>{profile.businessName}</strong> communicates with a
-                    warm, confident, and helpful tone across outbound voice
-                    calls and 24/7 Instagram interactions.
+                    {profile.businessName ? <strong>{profile.businessName}</strong> : "No business name added yet."}
+                    {ideology.trim()
+                      ? ` — ${ideology.trim().slice(0, 280)}${ideology.trim().length > 280 ? "…" : ""}`
+                      : " Add your own brand direction before reviewing this section."}
                   </p>
                 </div>
 
@@ -398,7 +363,7 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
                 )}
 
                 <div className="border-t border-sky-200/60 pt-3 dark:border-sky-500/20 flex flex-wrap gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  <span>Sources indexed: {validLinks.length || 1} link(s)</span>
+                  <span>Links provided: {validLinks.length}</span>
                   <span>•</span>
                   <span>Documents: {files.length} file(s)</span>
                 </div>
@@ -429,8 +394,8 @@ export function AlphadoBrandTab({ profile }: AlphadoBrandTabProps) {
                   <CheckCircle2 className="h-4 w-4" />
                   <span>
                     {approved
-                      ? "Approved & Saved to Brand Memory"
-                      : "Approve Brand Memory"}
+                      ? "Reviewed"
+                      : "Mark as reviewed"}
                   </span>
                 </button>
               </div>
