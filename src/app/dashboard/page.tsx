@@ -160,9 +160,9 @@ export default function DashboardPage() {
         {/* Navigation Links */}
         <nav
           aria-label="Dashboard navigation"
-          className="flex flex-1 items-center overflow-y-auto px-4 py-6"
+          className="flex-none px-4 pt-5 pb-3"
         >
-          <div className="flex w-full flex-col gap-2 rounded-[24px] border border-slate-200/80 bg-slate-50/80 p-2.5 dark:border-slate-800 dark:bg-slate-900/60">
+          <div className="mx-auto flex w-full max-w-[208px] flex-col gap-1.5 rounded-[20px] border border-white/70 bg-white/65 p-2 shadow-[0_12px_32px_-20px_rgba(15,23,42,0.45),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/65 dark:shadow-[0_12px_32px_-20px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)]">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -173,7 +173,7 @@ export default function DashboardPage() {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectTab(item.id)}
-                className={`relative flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
+                className={`relative flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-sm font-bold transition-colors cursor-pointer ${
                   isActive
                     ? "bg-gradient-to-r from-sky-500/14 via-indigo-500/12 to-pink-500/10 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-500/30"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white border-transparent"
@@ -388,7 +388,7 @@ export default function DashboardPage() {
         aria-label="Primary navigation"
         className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
       >
-        <div className="grid w-full max-w-sm grid-cols-3 gap-1 rounded-[24px] border border-slate-200/90 bg-white/95 p-2 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.28)] backdrop-blur-lg dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="grid w-full max-w-[252px] grid-cols-3 gap-0.5 rounded-[20px] border border-white/80 bg-white/70 p-1.5 shadow-[0_12px_36px_-16px_rgba(15,23,42,0.34),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-950/70 dark:shadow-[0_12px_36px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -399,9 +399,9 @@ export default function DashboardPage() {
               onClick={() => handleSelectTab(item.id)}
               aria-label={item.label}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 ${
+              className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 ${
                 isActive
-                  ? "text-sky-700 dark:text-sky-300"
+                  ? "bg-gradient-to-br from-sky-500/12 via-indigo-500/10 to-pink-500/10 text-sky-700 dark:text-sky-300"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
