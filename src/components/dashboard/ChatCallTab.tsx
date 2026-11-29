@@ -6,6 +6,7 @@ import {
   Instagram,
   Mic,
   MicOff,
+  MessageSquare,
   PhoneCall,
   PhoneOff,
   Search,
@@ -34,102 +35,13 @@ interface Thread {
   messages: ChatMessage[];
 }
 
-const initialThreads: Thread[] = [
-  {
-    id: "t-1",
-    name: "Ngozi Eze",
-    handle: "@ngozi.styles",
-    phone: "+234 803 412 4812",
-    channel: "Phone + IG",
-    status: "Active now",
-    unread: 2,
-    avatarBg: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-    messages: [
-      {
-        id: "m-1",
-        sender: "customer",
-        text: "Hi! I saw your Signature Glow Kit reel. Can I order 2 packs today?",
-        time: "10:12 AM",
-      },
-      {
-        id: "m-2",
-        sender: "ai",
-        text: "Hey Ngozi! Yes — we have them in stock with same-day delivery. Would you like Alphado to ring you quickly to confirm your address?",
-        time: "10:12 AM",
-      },
-      {
-        id: "m-3",
-        sender: "call_summary",
-        text: "AI Voice Call completed • Confirmed 2x Signature Glow Kit, delivery to Lekki Phase 1 at 4 PM. Customer requested payment link.",
-        duration: "01:38",
-        time: "10:15 AM",
-      },
-      {
-        id: "m-4",
-        sender: "customer",
-        text: "Got the link, paying right now! Thank you so much.",
-        time: "10:16 AM",
-      },
-    ],
-  },
-  {
-    id: "t-2",
-    name: "Tunde Adeyemi",
-    handle: "@tunde_builds",
-    phone: "+234 809 221 7290",
-    channel: "Instagram DM",
-    status: "Replied 8m ago",
-    unread: 1,
-    avatarBg: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
-    messages: [
-      {
-        id: "m-5",
-        sender: "customer",
-        text: "Can we reschedule my VIP Consultation to Thursday afternoon?",
-        time: "9:48 AM",
-      },
-      {
-        id: "m-6",
-        sender: "ai",
-        text: "Of course, Tunde! Thursday 2:00 PM or 4:30 PM are open. Tap a time or let me call you to confirm.",
-        time: "9:48 AM",
-      },
-    ],
-  },
-  {
-    id: "t-3",
-    name: "Claire Dubois",
-    handle: "@claire.paris",
-    phone: "+33 6 44 18 41 09",
-    channel: "Phone + IG",
-    status: "French • AI handled",
-    unread: 0,
-    avatarBg: "bg-pink-500/15 text-pink-700 dark:text-pink-300",
-    messages: [
-      {
-        id: "m-7",
-        sender: "call_summary",
-        text: "AI Call (French) • Delivered birthday 20% VIP code. Claire asked to browse the new bundle in DM.",
-        duration: "01:12",
-        time: "Yesterday",
-      },
-      {
-        id: "m-8",
-        sender: "customer",
-        text: "Merci beaucoup! The voice call in French was so warm.",
-        time: "Yesterday",
-      },
-    ],
-  },
-];
-
 export function ChatCallTab({
   initialCallContact,
 }: {
   initialCallContact?: string | null;
 }) {
-  const [threads, setThreads] = useState<Thread[]>(initialThreads);
-  const [activeId, setActiveId] = useState<string>(initialThreads[0].id);
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
 
@@ -144,7 +56,8 @@ export function ChatCallTab({
       const found = threads.find((t) =>
         t.name.toLowerCase().includes(initialCallContact.toLowerCase())
       );
-      if (found) setActiveId(found.id);
+      if (!found) return;
+      setActiveId(found.id);
       setInCall(true);
       setCallSeconds(0);
     }
@@ -184,6 +97,7 @@ export function ChatCallTab({
   };
 
   const handleEndCall = () => {
+    if (!activeThread) return;
     const dur = formatTimer(Math.max(callSeconds, 12));
     setInCall(false);
     setThreads((prev) =>
@@ -211,6 +125,7 @@ export function ChatCallTab({
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!activeThread) return;
     const cleaned = draft.trim();
     if (!cleaned) return;
 
@@ -235,6 +150,22 @@ export function ChatCallTab({
     );
     setDraft("");
   };
+
+  if (!activeThread) {
+    return (
+      <div className="space-y-4">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Chat &amp; Call</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Your customer conversations will appear here when an account is connected.</p>
+        </div>
+        <div className="flex min-h-72 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-900">
+          <MessageSquare className="h-8 w-8 text-slate-400" aria-hidden="true" />
+          <h2 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">No conversations yet</h2>
+          <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">Connect a messaging or calling account to see conversations here.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">

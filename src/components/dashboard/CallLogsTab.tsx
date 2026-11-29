@@ -23,64 +23,6 @@ interface CallLogItem {
   summary: string;
 }
 
-const initialCallLogs: CallLogItem[] = [
-  {
-    id: "c-1",
-    contact: "Ngozi Eze",
-    phone: "+234 803 412 4812",
-    status: "Answered",
-    language: "English",
-    duration: "01:38",
-    time: "Today, 10:15 AM",
-    summary:
-      "Confirmed order for 2x Signature Glow Kit. Requested delivery to Lekki Phase 1 at 4 PM and received checkout link via Instagram DM.",
-  },
-  {
-    id: "c-2",
-    contact: "Ibrahim Musa",
-    phone: "+234 809 551 7290",
-    status: "Missed",
-    language: "Pidgin / English",
-    duration: "00:00",
-    time: "Today, 9:42 AM",
-    summary:
-      "Customer missed incoming call. Alphado queued an automatic retry for 2:00 PM and sent a polite Instagram DM check-in.",
-  },
-  {
-    id: "c-3",
-    contact: "Claire Dubois",
-    phone: "+33 6 44 18 41 09",
-    status: "AI Outgoing",
-    language: "French",
-    duration: "01:12",
-    time: "Yesterday, 6:20 PM",
-    summary:
-      "Delivered warm birthday greeting in fluent French with 20% VIP loyalty code. Customer expressed interest in the Weekend Starter Pack.",
-  },
-  {
-    id: "c-4",
-    contact: "Bola Adewale",
-    phone: "+234 701 884 1198",
-    status: "Answered",
-    language: "Yoruba / English",
-    duration: "02:05",
-    time: "Yesterday, 3:10 PM",
-    summary:
-      "Booked VIP Priority Consultation for Friday 11:00 AM. Asked for a calendar invite via email and SMS reminder.",
-  },
-  {
-    id: "c-5",
-    contact: "David Okafor",
-    phone: "+234 812 309 4410",
-    status: "Missed",
-    language: "English",
-    duration: "00:00",
-    time: "Nov 23, 5:04 PM",
-    summary:
-      "Incoming inquiry call missed while line was busy. Ready for 1-click AI callback.",
-  },
-];
-
 export function CallLogsTab({
   onCallBack,
 }: {
@@ -88,9 +30,10 @@ export function CallLogsTab({
 }) {
   const [filter, setFilter] = useState<"All" | CallStatus>("All");
   const [search, setSearch] = useState("");
-  const [selectedId, setSelectedId] = useState<string>(initialCallLogs[0].id);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const callLogs: CallLogItem[] = [];
 
-  const filtered = initialCallLogs.filter((log) => {
+  const filtered = callLogs.filter((log) => {
     const matchesFilter = filter === "All" || log.status === filter;
     const matchesSearch =
       log.contact.toLowerCase().includes(search.toLowerCase()) ||
@@ -102,11 +45,10 @@ export function CallLogsTab({
     filtered.find((l) => l.id === selectedId) || filtered[0] || null;
 
   const counts = {
-    All: initialCallLogs.length,
-    Answered: initialCallLogs.filter((l) => l.status === "Answered").length,
-    Missed: initialCallLogs.filter((l) => l.status === "Missed").length,
-    "AI Outgoing": initialCallLogs.filter((l) => l.status === "AI Outgoing")
-      .length,
+    All: callLogs.length,
+    Answered: callLogs.filter((l) => l.status === "Answered").length,
+    Missed: callLogs.filter((l) => l.status === "Missed").length,
+    "AI Outgoing": callLogs.filter((l) => l.status === "AI Outgoing").length,
   };
 
   return (
@@ -223,7 +165,7 @@ export function CallLogsTab({
 
             {filtered.length === 0 && (
               <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                No calls match your filter.
+                {callLogs.length === 0 ? "No call activity yet." : "No calls match your filter."}
               </div>
             )}
           </div>

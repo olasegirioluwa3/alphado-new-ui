@@ -15,7 +15,7 @@ const unifyingPillars = [
     icon: Paperclip,
     title: "Every channel, covered.",
     description:
-      "Outbound calls, instant summaries, Instagram Reels, and DM replies in 95+ languages — without adding a hire or a freelancer.",
+      "Bring calling, summaries, Instagram content, and customer messages into one workspace, using the account connections available to you.",
   },
   {
     icon: Send,

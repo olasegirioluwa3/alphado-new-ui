@@ -20,18 +20,16 @@ export interface AlphadoUserProfile {
 const STORAGE_KEY = "alphado_user_profile";
 
 export const DEFAULT_USER_PROFILE: AlphadoUserProfile = {
-  firstName: "Alex",
-  lastName: "Morgan",
-  email: "alex@alphado.ai",
-  businessName: "Aura Studio",
-  igHandle: "@aura_studio",
-  igConnected: true,
+  firstName: "",
+  lastName: "",
+  email: "",
+  businessName: "",
+  igHandle: "",
+  igConnected: false,
   avatarUrl: "",
-  phone: "+234 803 000 1240",
-  roleTitle: "Founder & Owner",
-  workspaces: [
-    { id: "ws-default", name: "Aura Studio", industry: "E-commerce & Brand" },
-  ],
+  phone: "",
+  roleTitle: "",
+  workspaces: [],
 };
 
 export function saveUserProfile(profile: AlphadoUserProfile) {
@@ -49,6 +47,16 @@ export function loadUserProfile(): AlphadoUserProfile {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_USER_PROFILE;
     const parsed = JSON.parse(raw) as Partial<AlphadoUserProfile>;
+    const isKnownDemoProfile =
+      parsed.email === "tour-test@example.com" ||
+      (parsed.firstName === "Alex" &&
+        parsed.lastName === "Morgan" &&
+        parsed.email === "alex@alphado.ai" &&
+        parsed.businessName === "Aura Studio");
+    if (isKnownDemoProfile) {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return DEFAULT_USER_PROFILE;
+    }
     const businessName =
       parsed.businessName || DEFAULT_USER_PROFILE.businessName;
     return {
@@ -64,16 +72,7 @@ export function loadUserProfile(): AlphadoUserProfile {
       avatarUrl: parsed.avatarUrl || "",
       phone: parsed.phone || DEFAULT_USER_PROFILE.phone,
       roleTitle: parsed.roleTitle || DEFAULT_USER_PROFILE.roleTitle,
-      workspaces:
-        parsed.workspaces && parsed.workspaces.length > 0
-          ? parsed.workspaces
-          : [
-              {
-                id: "ws-primary",
-                name: businessName,
-                industry: "Primary Workspace",
-              },
-            ],
+      workspaces: Array.isArray(parsed.workspaces) ? parsed.workspaces : [],
     };
   } catch {
     return DEFAULT_USER_PROFILE;
